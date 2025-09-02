@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= job.title %> - Job Details
+  </title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    .job-card {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 15px;
+      background: rgb(84, 82, 82);
+      box-shadow: 0px 12px 25px rgba(110, 110, 110, 0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 16px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Title Styling */
+    .job-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .job-company {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    .job-description-list {
+      font-weight: 400;
+      margin-top: 10px;
+      margin-left: 25px;
+      padding-left: 1.2rem;
+    }
+
+
+    /* company */
+
+    .company {
+      font-family: Merriweather;
+    }
+
+    /* Buttons */
+    .job-btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .apply-btn-wrapper {
+      text-align: center;
+      margin-top: 20px;
+      /* optional spacing above button */
+    }
+
+
+    .apply {
+      background: #27ae60;
+      color: #fff;
+    }
+
+    .apply:hover {
+      background: #219150;
+      box-shadow: 0 6px 15px rgba(39, 174, 96, 0.3);
+    }
+
+    .signin {
+      background: #f39c12;
+      color: #fff;
+    }
+
+    .signin:hover {
+      background: #e08e0b;
+      box-shadow: 0 6px 15px rgba(243, 156, 18, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <%- include('../partials/nav') %>
+    <%- include('../partials/body') %>
+
+      <div class="job-card">
+        <h2 class="job-title">
+          <div class="company">
+            <h1>
+              <%= job.title %>
+            </h1>
+
+            <% if (job.companyId) { %>
+              <p><span class="label-bold">Company:</span>
+                <%= job.companyId.name %>
+              </p>
+              <p><span class="label-bold">Description:</span>
+                <%= job.companyId.description %>
+              </p>
+              <p><span class="label-bold">Location:</span>
+                <%= job.companyId.location %>
+              </p>
+              <% } else { %>
+                <p><em>No company details available</em></p>
+                <% } %>
+          </div>
+          <span class="label-bold">Work Model:</span>
+          <ul class="job-description-list">
+            <li>
+              <%= job.workModel %>
+            </li>
+          </ul>
+          <span class="label-bold">Location:</span>
+          <ul class="job-description-list">
+            <li>
+              <%= job.location %>
+            </li>
+          </ul>
+          <span class="label-bold">Salary:</span>
+          <ul class="job-description-list">
+            <li>
+              <%= job.salary %>
+            </li>
+          </ul>
+          <span class="label-bold">Tenure:</span>
+          <ul class="job-description-list">
+            <li>
+              <%= job.tenure %>
+            </li>
+          </ul>
+          <span class="label-bold">Job Description:</span>
+          <ul class="job-description-list">
+            <li>
+              <%= job.description %>
+            </li>
+          </ul>
+
+        </h2>
+
+
+        <% if (user) { %>
+          <div class="apply-btn-wrapper">
+            <a href="/applications/<%= job._id %>" class="job-btn apply">Apply Now</a>
+          </div>
+          <% } else { %>
+            <a href="/signin" class="job-btn signin">Sign In to Apply</a>
+            <% } %>
+      </div>
+</body>
+
+</html>

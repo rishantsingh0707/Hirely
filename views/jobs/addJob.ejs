@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<style>
+  /* Form card container */
+  form {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(90px);
+    padding: 20px 25px;
+    border-radius: 12px;
+    width: 700px;
+    margin-top: 50px;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Form groups */
+  form div {
+    margin-bottom: 15px;
+  }
+
+  /* Labels */
+  form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* Inputs and textarea */
+  form input[type="text"],
+  form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    transition: all 0.3s ease;
+  }
+
+  /* Focus effect */
+  form input[type="text"]:focus,
+  form textarea:focus {
+    background: #fff;
+    box-shadow: 0 0 0 2px #6e8efb;
+  }
+
+  /* Textarea */
+  form textarea {
+    min-height: 80px;
+    resize: none;
+    overflow-y: hidden;
+  }
+
+  /* Submit button */
+  form button {
+    width: 100%;
+    background: #6e8efb;
+    border: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    font-family: Arial, sans-serif;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+  }
+
+  form button:hover {
+    background: #576fd9;
+  }
+
+  /* Alerts (error & success messages) */
+
+  .alert {
+    margin: 20px auto;
+    width: 360px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .alert-danger {
+    background: rgba(255, 50, 50, 0.9);
+    color: white;
+  }
+
+  .alert-success {
+    background: rgba(50, 200, 100, 0.9);
+    color: white;
+  }
+</style>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Job</title>
+</head>
+
+<body>
+  <%= JSON.stringify(user) %>
+    <%- include('../partials/nav') %>
+
+      <%- include('../partials/body') %>
+        <form action="/jobs/add" method="POST">
+          <h1>Add New Job</h1>
+          <div>
+            <label for="title">Job Title:</label>
+            <input type="text" id="title" name="title" required>
+          </div>
+
+          <div>
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+          </div>
+          <div>
+            <label for="workModel">Work Model:</label>
+            <input type="text" id="workModel" name="workModel" required>
+          </div>
+          <div>
+            <label for="company">Company:</label>
+            <input type="text" id="company" name="company" required>
+          </div>
+          <div>
+            <label for="salary">Salary:</label>
+            <input type="text" id="salary" name="salary" required>
+          </div>
+          <div>
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required>
+          </div>
+          <div>
+            <label for="tenure">Tenure:</label>
+            <input type="text" id="tenure" name="tenure" required>
+          </div>
+
+          <button type="submit">Create Job</button>
+        </form>
+
+        <% if (error && error.length> 0) { %>
+          <div class="alert alert-danger">
+            <%= error[0] %>
+          </div>
+          <% } %>
+
+            <% if (success && success.length> 0) { %>
+              <div class="alert alert-success">
+                <%= success[0] %>
+              </div>
+              <% } %>
+                <script>
+                  const description = document.getElementById('description');
+                  description.addEventListener('input', function () {
+                    this.style.height = 'auto'; // Reset to auto so shrinking works
+                    this.style.height = this.scrollHeight + 'px'; // Grow to fit contents
+                  });
+                </script>
+
+</body>
+
+</html>

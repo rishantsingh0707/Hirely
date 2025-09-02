@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup</title>
+</head>
+<style>
+  .form {
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    width: 800px;
+    height: 600px;
+    padding: 15px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(90px);
+    -webkit-backdrop-filter: blur(90px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+  }
+
+  .center-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin-top: 5px;
+    margin-left: 15px;
+  }
+
+  .content {
+    display: flex;
+    padding: 15px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #000000;
+    opacity: 1;
+    font-weight: 500;
+
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"] {
+    width: 600px;
+    padding: 10px;
+    height: 40px;
+    font-size: 16px;
+    border-radius: 8px;
+    border-width: 0cap;
+    background-color: #31bedb;
+  }
+
+  input[type="file"] {
+    width: 600px;
+    height: 40px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: #31bedb;
+    padding: 6px 12px;
+    color: white;
+    box-sizing: border-box;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  input[type="text"]:not(:placeholder-shown),
+input[type="email"]:not(:placeholder-shown),
+input[type="password"]:not(:placeholder-shown) {
+  background-color: white;
+  color: black; /* optional, to ensure text is visible on white */
+}
+
+  input:hover,
+  input:focus,
+  input[type="file"]:hover,
+  input[type="file"]:focus {
+    border-color: #31bedb;
+    box-shadow: 0 0 8px rgba(49, 190, 219, 0.7);
+    background-color: #e0f7fa;
+    color: black;
+  }
+
+
+  button.custom-btn {
+    width: 500px;
+    height: 40px;
+    font-size: 16px;
+    border-radius: 8px !important;
+    border: none !important;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  input,
+  textarea {
+    transition: all 0.3s ease;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 12px;
+    outline: none;
+  }
+</style>
+
+<body>
+  <%- include('./partials/nav') %>
+    <%- include('./partials/body') %>
+      <div class="center-wrapper">
+        <div class="form">
+
+          <form action="/auth/signup" method="POST">
+            <div class="content">
+              <h1>User Signup</h1><br> <br>
+              <input type="text" name="name" placeholder="Full Name" required><br>
+              <input type="email" name="email" placeholder="Email" required><br>
+              <input type="password" name="password" placeholder="Password" required><br>
+              <input type="text" name="role" placeholder="Role"><br>
+              <input type="file" name="profilePicture" placeholder="Profile Picture"><br>
+              <button type="submit" class="custom-btn">Signup</button>
+
+            </div>
+        </div>
+      </div>
+
+      <% if (error && error.length> 0) { %>
+        <div class="alert alert-danger">
+          <%= error[0] %>
+        </div>
+        <% } %>
+
+          <% if (success && success.length> 0) { %>
+            <div class="alert alert-success">
+              <%= success[0] %>
+            </div>
+            <% } %>
+
+
+              </form>
+</body>
+
+</html>
