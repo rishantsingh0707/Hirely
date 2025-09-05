@@ -1,6 +1,6 @@
 const { name } = require("ejs");
 const JWT = require("jsonwebtoken");
-const secret = "Vengeance";
+const secret = process.env.TOKEN_SECRET;
 
     function createTokenForUser(user){
         const payload = {
