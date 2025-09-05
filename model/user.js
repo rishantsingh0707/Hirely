@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema({
         type: String,
         default: "/images/Default_Profile_Image.png"
     },
-    company: { type: mongoose.Schema.Types.ObjectId, ref: "Company" },
+    companyId: { type: mongoose.Schema.Types.ObjectId, ref: "Company" },
     role: {
         type: String,
         enum: ["user", "company","admin"],

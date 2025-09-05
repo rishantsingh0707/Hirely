@@ -13,7 +13,7 @@ router.get('/', async (req, res) => {
     }
     try {
         const job = await Job.findById(req.user.jobId);
-        if (!job) return res.status(404).send('Job not found');
+        if (!job) return res.status(404).send('Job not found at job route');
 
         res.render('editJob', { job });
     } catch (err) {
@@ -22,34 +22,27 @@ router.get('/', async (req, res) => {
     }
 });
 
-router.get("/:id", async (req, res) => {
-    const { id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(400).json({ error: "Invalid Job ID" });
-    }
-
-    try {
-        const job = await Job.findById(id);
-        if (!job) return res.status(404).json({ error: "Job not found" });
-        res.render('jobs/jobDetails', { job });
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
 
 router.get('/add', (req, res) => {
-    const user = req.session.user;
-    console.log("Logged-in user:", user);
-    if (req.user.role !== 'admin') {
-        return res.status(403).flash("error", "Only admin can add jobs");
-    }
-    res.render('addJob');
+
+  if (!req.user) {
+    req.flash("error", "You must be logged in to add a job");
+    return res.redirect("/auth/signin");
+  }
+
+  if (req.user.role !== "admin") {
+    req.flash("error", "Only admins can add jobs");
+    return res.redirect("/");
+  }
+
+  res.render("./jobs/addJob");
+
 });
 
 router.post('/add', async (req, res) => {
-    console.log("Logged-in user:", user);
-    if (!user || (user.role !== 'admin' && user.role !== 'company')) {
+
+    console.log("Logged-in user at /add job :", req.user);
+    if (!req.user || (req.user.role !== 'admin' && req.user.role !== 'company')) {
         req.flash("error", "Only admin or company can add jobs");
         return res.redirect("/jobs/add");
     }
@@ -62,17 +55,15 @@ router.post('/add', async (req, res) => {
             return res.redirect("/jobs/add");
         }
 
-        // ✅ Use companyDoc._id for companyId
         const job = new Job({
             title,
-            company,  // keep plain text for display if you want
             description,
             location,
             salary,
             workModel,
             tenure,
-            createdBy: user._id,
-            companyId: companyDoc._id  // 👈 required ObjectId reference
+            createdBy: req.user._id,  
+            companyId: companyDoc._id
         });
 
         await job.save();
@@ -86,13 +77,28 @@ router.post('/add', async (req, res) => {
 
 });
 
+router.get("/:id", async (req, res) => {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ error: "Invalid Job ID" });
+    }
+
+    try {
+        console.log("User from session at Jobs Route/:", req.session.user);
+        const job = await Job.findById(id).populate("companyId");
+        if (!job) return res.status(404).json({ error: "Job not found" });
+        res.render('jobs/jobDetails', { job });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
 // Admin can delete job
 
 router.post("/:id/delete", async (req, res) => {
-    const user = req.session.user;
 
-    if (!user || user.role !== 'admin') {
+    if (!req.user || req.user.role !== 'admin') {
         req.flash("error", "Only admin can delete jobs");
         return res.redirect("/jobs");
     }

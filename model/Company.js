@@ -3,9 +3,11 @@ import express from 'express';
 
 const companySchema = new mongoose.Schema({
     name: { type: String, required: true },
+    email: { type: String },
+    website: { type: String },
     description: { type: String },
     location: { type: String },
-    createdBy: {   // The admin user for this company
+    createdBy: { 
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
         required: true

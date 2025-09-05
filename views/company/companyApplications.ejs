@@ -7,11 +7,13 @@
   <title>Document</title>
 </head>
 <style>
-  .container {
+  .content-container {
     max-width: 1000px;
     margin: 40px auto;
     padding: 24px;
-    background: #f6f8fa;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 16px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
   }
@@ -20,31 +22,31 @@
     overflow-x: auto;
   }
 
-  .table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #fff;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  .custom-table {
+    background: #1e5a60;
+    border-radius: 12px;
+    overflow: hidden;
+    /* keeps radius visible */
+    color: white;
   }
 
-  .table th,
-  .table td {
-    padding: 16px 12px;
-    text-align: right;
-    border-bottom: 1px solid #e1e5ee;
+  .custom-table th,
+  .custom-table td {
+    background: #1e5a60;
+    /* force cells to match */
+    color: white;
+    text-align: left;
   }
 
-  .table th {
-    background: #f3f7fb;
-    color: #222;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+  .custom-table th {
+    background: #0b515f;
+    /* darker header */
+    color: #fff;
   }
 
-  .table tbody tr:hover {
-    background: #f0fbfa;
-    transition: background 0.2s;
+  .custom-table tbody tr:hover {
+    background: #134e53;
+    /* nice hover effect */
   }
 
   @media (max-width: 700px) {
@@ -72,7 +74,7 @@
       padding-left: 40%;
       min-height: 40px;
       text-align: right;
-      border-bottom: 1px solid #e1e5ee;
+      border-bottom: 1px solid #1e5a60;
     }
 
     .table td::before {
@@ -101,7 +103,7 @@
 
   .btn-success {
     background-color: #4caf50;
-    color: #fff;
+    color: #1e5a60;
     box-shadow: 0 2px 4px rgba(70, 212, 115, 0.10);
   }
 
@@ -112,7 +114,7 @@
 
   .btn-danger {
     background-color: #f44336;
-    color: #fff;
+    color: #1e5a60;
     box-shadow: 0 2px 4px rgba(244, 67, 54, 0.10);
   }
 
@@ -134,16 +136,15 @@
 
 <body>
   <%- include('../partials/nav') %>
-
     <%- include('../partials/body') %>
 
-      <div class="container">
+      <div class="container content-container">
         <h2>Applications for Your Company</h2>
 
         <% if (applications.length===0) { %>
           <p>No applications yet.</p>
           <% } else { %>
-            <table class="table">
+            <table class="table custom-table">
               <thead>
                 <tr>
                   <th>Applicant</th>
@@ -171,10 +172,10 @@
             <td><a href=" <%=app.resumeFilePath %>" target="_blank">View Resume</a>
                     </td>
                     <td>
-                      <form action="/applications/<%= app._id %>/accept" method="POST">
+                      <form action="/companies/<%= app._id %>/accept" method="POST">
                         <button type="submit" class="btn btn-success">Accept</button>
                       </form>
-                      <form action="/applications/<%= app._id %>/reject" method="POST">
+                      <form action="/companies/<%= app._id %>/reject" method="POST">
                         <button type="submit" class="btn btn-danger">Reject</button>
                       </form>
                     </td>

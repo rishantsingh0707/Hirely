@@ -1,37 +1,39 @@
-import jwt from 'jsonwebtoken';
-import User from '../model/user.js';
+import jwt from "jsonwebtoken";
+import User from "../model/user.js";
 
 function checkForAuthenticationCookies(cookieName) {
   return async (req, res, next) => {
-    const tokenCookieValue = req.cookies[cookieName];
+    const token = req.cookies[cookieName];
 
-    if (!tokenCookieValue) {
-      if ('/'.includes(req.path)) {
-        res.locals.user = null;
-        return next();
-      }
-      req.flash("error", "No token, please login");
-      return res.redirect('/auth/signin');
+    if (!token) {
+      res.locals.user = null;
+      return next();
     }
 
     try {
-      const decoded = jwt.verify(tokenCookieValue, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-const user = await User.findById(decoded.id).select('name role');
+      const user = await User.findById(decoded._id)
+        .select("name role companyId profileImageURL");
+
       if (!user) {
-        req.flash("error", "User not found");
-        return res.redirect('/auth/signin');
+        res.locals.user = null;
+        return next();
       }
 
       req.user = user;
-      res.locals.user = user;
-      
+      res.locals.user = {
+        ...user.toObject(),
+        companyId: user.companyId ? user.companyId.toString() : null
+      };
+
       next();
     } catch (error) {
-      return res.status(401).json({ message: "Unauthorized" });
+      console.error("JWT verification error:", error.message);
+      res.locals.user = null;
+      next();
     }
   };
 }
-
 
 export default checkForAuthenticationCookies;

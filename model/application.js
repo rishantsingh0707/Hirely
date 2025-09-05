@@ -37,7 +37,7 @@ const applicationSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ["Pending", "Accepted", "Rejected"],
+        enum: ["Pending", "Accepted", "Rejected", "Under Review","accepted","rejected","under review"],
         default: "Pending"
     }
 },{timestamps: true});

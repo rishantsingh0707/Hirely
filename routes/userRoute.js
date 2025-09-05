@@ -2,12 +2,10 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../model/user.js';
-import flash from "connect-flash";
 import Job from '../model/job.js';
 const router = express.Router();
 
 // Register
-
 router.get('/signup', async (req, res) => {
   const users = await User.find();
   res.render('signup', { users });
@@ -19,11 +17,17 @@ router.post('/signup', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = new User({ name, email, password: hashedPassword, role, profileImageURL });
     await user.save();
-    res.render("home", { Job })
+
+    // Store user in session so navbar & home can access it
+    req.session.user = user;
+
+    req.flash("success", "Signup successful! Welcome 🎉");
+    res.redirect("/");
+
   } catch (err) {
     req.flash("error", err.message);
     console.log(err);
-    return res.redirect("/signup");  // better UX, send back to signup not signin
+    return res.redirect("/auth/signup");  // better UX, send back to signup not signin
   }
 
 });
@@ -52,33 +56,25 @@ router.post('/signin', async (req, res) => {
       return res.redirect("/auth/signin");
     }
 
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1d' });
-    req.session.user = {
-      _id: user._id,
-      name: user.name,
-      role: user.role,
-      profileImageURL: user.profileImageURL
-    };
-
-    // Wait for session to save before continuing
-    req.session.save(err => {
-      if (err) {
-        console.error("Session save error:", err);
-        req.flash("error", "Session error");
-        return res.redirect("/auth/signin");
-      }
-
-      // Set cookie only after session is saved
-      res.cookie("Token", token, {
+const token = jwt.sign(
+  {
+    _id: user._id,
+    name: user.name,
+    role: user.role,
+    companyId: user.companyId,
+    profileImageURL: user.profileImageURL
+  },
+  process.env.JWT_SECRET,
+  { expiresIn: "1d" }
+);
+     res.cookie("Token", token, {
         httpOnly: true,
         secure: false,
         maxAge: 24 * 60 * 60 * 1000,
       });
 
       res.redirect("/");
-    });
-
-  } catch (err) {
+    } catch (err) {
     req.flash("error", "Failed to sign in");
     res.redirect("/auth/signin");
   }

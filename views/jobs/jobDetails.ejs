@@ -89,6 +89,7 @@
 </head>
 
 <body>
+  
   <%- include('../partials/nav') %>
     <%- include('../partials/body') %>
 
@@ -113,6 +114,12 @@
                 <p><em>No company details available</em></p>
                 <% } %>
           </div>
+          <span class="label-bold">Job Description:</span>
+          <ul class="job-description-list">
+            <li>
+              <%= job.description %>
+            </li>
+          </ul>
           <span class="label-bold">Work Model:</span>
           <ul class="job-description-list">
             <li>
@@ -135,12 +142,6 @@
           <ul class="job-description-list">
             <li>
               <%= job.tenure %>
-            </li>
-          </ul>
-          <span class="label-bold">Job Description:</span>
-          <ul class="job-description-list">
-            <li>
-              <%= job.description %>
             </li>
           </ul>
 
