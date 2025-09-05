@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Company Applications</title>
 </head>
 <style>
   .content-container {
@@ -169,7 +169,7 @@
                     </td>
                     <td>
                       <%= app.skills.join(", ") %></td>
-            <td><a href=" <%=app.resumeFilePath %>" target="_blank">View Resume</a>
+            <td><a href=" <%=app.resumeFilePath %>" target="_blank" style=" color: #2979ff; text-decoration: none;">View Resume</a>
                     </td>
                     <td>
                       <form action="/companies/<%= app._id %>/accept" method="POST">

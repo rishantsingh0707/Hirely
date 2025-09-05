@@ -56,25 +56,25 @@ router.post('/signin', async (req, res) => {
       return res.redirect("/auth/signin");
     }
 
-const token = jwt.sign(
-  {
-    _id: user._id,
-    name: user.name,
-    role: user.role,
-    companyId: user.companyId,
-    profileImageURL: user.profileImageURL
-  },
-  process.env.JWT_SECRET,
-  { expiresIn: "1d" }
-);
-     res.cookie("Token", token, {
-        httpOnly: true,
-        secure: false,
-        maxAge: 24 * 60 * 60 * 1000,
-      });
+    const token = jwt.sign(
+      {
+        _id: user._id,
+        name: user.name,
+        role: user.role,
+        companyId: user.companyId,
+        profileImageURL: user.profileImageURL
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    );
+    res.cookie("Token", token, {
+      httpOnly: true,
+      secure: false,
+      maxAge: 24 * 60 * 60 * 1000,
+    });
 
-      res.redirect("/");
-    } catch (err) {
+    res.redirect("/");
+  } catch (err) {
     req.flash("error", "Failed to sign in");
     res.redirect("/auth/signin");
   }

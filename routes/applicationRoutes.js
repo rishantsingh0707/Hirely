@@ -9,7 +9,7 @@ const router = express.Router();
 
 // Apply for a job
 
-router.get('/:jobId', async (req, res) => {
+router.get('/app/:jobId', async (req, res) => {
     const user = req.user;
     if (!user) {
         req.flash("error", "You must be logged in to apply for a job");
@@ -29,7 +29,7 @@ router.get('/:jobId', async (req, res) => {
     }
 });
 
-router.post('/:jobId', upload.single('resume'), async (req, res) => {
+router.post('/app/:jobId', upload.single('resume'), async (req, res) => {
     const { name, email, phone, skills } = req.body;
     const { jobId } = req.params;
     const job = await Job.findById(jobId);
@@ -39,7 +39,7 @@ router.post('/:jobId', upload.single('resume'), async (req, res) => {
         email,
         phone,
         skills: skills.split(',').map(s => s.trim()),
-        resumeFilePath: req.file.path,
+        resumeFilePath: `/resume/${req.file.filename}`,
         jobId,
         companyId: job.companyId,
         user: req.user._id
@@ -53,10 +53,10 @@ router.post('/:jobId', upload.single('resume'), async (req, res) => {
 
 // View applications for a company (admin only)
 
-router.get("/:companyId", async (req, res) => {
+router.get("/comp/:companyId", async (req, res) => {
 
-    console.log("in /applications/:companyId route");
-    
+    console.log("hit /applications/:companyId");
+
     if (!req.user) {
         req.flash("error", "You must be logged in");
         return res.redirect("/auth/signin");

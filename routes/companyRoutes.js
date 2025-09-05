@@ -85,8 +85,8 @@ router.post("/:appId/accept", async (req, res) => {
 
     application.status = "accepted";
     await application.save();
-
-    res.redirect(`/applications/${req.params.appId}`);
+    req.flash("success", "Application accepted");
+    res.redirect(`/applications/comp/${req.user.companyId}`);
   } catch (err) {
     console.error(err);
     res.status(500).send("Server error");
@@ -94,6 +94,7 @@ router.post("/:appId/accept", async (req, res) => {
 });
 
 // Reject application
+
 router.post("/:appId/reject", async (req, res) => {
   try {
     const application = await Application.findById(req.params.appId);
@@ -107,7 +108,8 @@ router.post("/:appId/reject", async (req, res) => {
     application.status = "rejected";
     await application.save();
 
-    res.redirect(`/applications/${req.params.appId}`);
+    req.flash("success", "Application rejected");
+    res.redirect(`/applications/comp/${req.user.companyId}`);
   } catch (err) {
     res.status(500).send("Server error");
   }

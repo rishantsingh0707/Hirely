@@ -25,11 +25,9 @@
 </head>
 
 <body>
-  <%- console.log("Navbar user:", user) %>
-
     <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
       <div class="container d-flex justify-content-between align-items-center">
-        <a class="navbar-brand text-white" href="/">JobPortal</a>
+        <a class="navbar-brand text-white" href="/">Hirely</a>
 
         <% if (user) { %>
           <div class="d-flex align-items-center">
@@ -46,7 +44,7 @@
                   <li><a class="dropdown-item" href="/companies/add">Add Company</a></li>
                   <% if (user?.companyId) { %>
                     <li>
-                      <a class="dropdown-item" href="/applications/<%= user.companyId %>">View
+                      <a class="dropdown-item" href="/applications/comp/<%= user.companyId %>">View
                         Applications</a>
                     </li>
                     <% } %>
